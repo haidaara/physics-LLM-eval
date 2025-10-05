@@ -1,0 +1,71 @@
+{
+    "id": "PS1_Q1_a",
+    "problem_no": 1,
+    "part": "a",
+    "stem": "Thermodynamic properties of the interface between two phases are
+            described by a state function called the surface tension S. It is defined in terms of the
+            work required to increase the surface area by an amount dA through ¯dW = SdA.",
+    "question_text": "By considering the work done against surface tension in an infinitesimal change in
+                    radius, show that the pressure inside a spherical drop of water of radius R is larger than
+                    atmospheric pressure by 2S/R. What is the air pressure inside a soap bubble of radius R?"
+}
+{
+    "id": "PS1_Q1_b",
+    "problem_no": 1,
+    "part": "b",
+    "type": "text",
+    "required_unit": null,
+    "optional": false,
+    "stem": "Capillary forces. Surface tension S is defined by work dW = S dA to increase area by dA. Consider interfaces between phases and spherical droplets/bubbles.",
+    "question_text": "A water droplet condenses on a solid surface. Three surface tensions are involved: S_aw (air–water), S_sw (solid–water), and S_sa (solid–air). Calculate the contact angle and find the condition for a water film (complete wetting)."
+}
+{
+    "id": "PS1_Q1_c",
+    "problem_no": 1,
+    "part": "c",
+    "type": "numeric",
+    "required_unit": "m",
+    "optional": false,
+    "stem": "Capillary forces. Surface tension S is defined by work dW = S dA to increase area by dA. Consider interfaces between phases and spherical droplets/bubbles.",
+    "question_text": "At room temperature, the surface tension of water is S0 ≈ 7×10^−2 N·m^−1. Estimate the characteristic length-scale separating 'large' (gravity-dominated) and 'small' (surface-tension-dominated) behavior. Give two examples where this length-scale is important."
+}
+{
+    "id": "PS1_Q2_a",
+    "problem_no": 2,
+    "part": "a",
+    "type": "text",
+    "required_unit": null,
+    "optional": false,
+    "stem": "Surfactants reduce air–water surface tension and affect contact angles. S0 is air–water surface tension, assumed T-independent at low coverage.",
+    "question_text": "Air–water surface tension S0 is reduced roughly by N k_B T / A, with N surfactant particles on area A. Explain this result qualitatively."
+}
+{
+    "id": "PS1_Q2_b",
+    "problem_no": 2,
+    "part": "b",
+    "type": "text",
+    "required_unit": null,
+    "optional": false,
+    "stem": "Surfactants reduce air–water surface tension and affect contact angles. S0 is air–water surface tension, assumed T-independent at low coverage.",
+    "question_text": "Place a drop of water on a clean surface. Predict what happens to the air–water contact angle as you gently touch the droplet surface with a small piece of soap, and explain why."
+}
+{
+    "id": "PS1_Q2_c",
+    "problem_no": 2,
+    "part": "c",
+    "type": "text",
+    "required_unit": null,
+    "optional": false,
+    "stem": "Surfactants reduce air–water surface tension and affect contact angles. S0 is air–water surface tension, assumed T-independent at low coverage.",
+    "question_text": "Given: (∂S/∂A)_T = N k_B T / (A − N b)^2 − (2 a / A) (N/A)^2 and (∂T/∂S)_A = − (A − N b) / (N k_B). Obtain S(A, T) and explain qualitatively the origin of the corrections described by a and b."
+}
+{
+    "id": "PS1_Q2_d",
+    "problem_no": 2,
+    "part": "d",
+    "type": "text",
+    "required_unit": null,
+    "optional": true,
+    "stem": "Surfactants reduce air–water surface tension and affect contact angles. S0 is air–water surface tension, assumed T-independent at low coverage.",
+    "question_text": "(Optional) Find an expression for C_S − C_A in terms of (∂E/∂A)_T, S, (∂S/∂A)_T, and (∂T/∂S)_A."
+}

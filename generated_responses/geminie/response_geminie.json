@@ -1,0 +1,297 @@
+[
+  {
+    "id": "PS1_Q1_a",
+    "pred": {
+      "value": null,
+      "unit": null
+    },
+    "confidence": 0.95,
+    "audit": {
+      "method_text": "Laplace pressure formula for spherical interfaces; soap bubble has two interfaces.",
+      "equations_used": [
+        {
+          "name": "Work done",
+          "symbolic": "dW = S dA"
+        },
+        {
+          "name": "Area of sphere",
+          "symbolic": "A = 4πR^2"
+        },
+        {
+          "name": "Force balance",
+          "symbolic": "ΔP = 2S/R"
+        }
+      ],
+      "assumptions": [
+        "Infinitesimal change in radius",
+        "Spherical drop",
+        "Constant surface tension"
+      ],
+      "approximations": [],
+      "constants": [],
+      "sig_figs": 1,
+      "unit_system": "SI",
+      "dimensional_analysis": "kg^1 m^-1 s^-2 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Pressure inside water drop exceeds atmospheric by 2S/R. Soap bubble has two surfaces, so the pressure difference is 4S/R."
+  },
+  {
+    "id": "PS1_Q1_b",
+    "pred": {
+      "value": null,
+      "unit": null
+    },
+    "confidence": 0.95,
+    "audit": {
+      "method_text": "Young's equation; complete wetting implies zero contact angle.",
+      "equations_used": [
+        {
+          "name": "Young's equation",
+          "symbolic": "S_sa = S_sw + S_aw * cos(θ)"
+        },
+        {
+          "name": "Complete wetting condition",
+          "symbolic": "θ = 0"
+        }
+      ],
+      "assumptions": [
+        "Equilibrium conditions",
+        "Idealized surface tensions"
+      ],
+      "approximations": [],
+      "constants": [],
+      "sig_figs": 1,
+      "unit_system": "SI",
+      "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Contact angle θ is calculated using Young's equation. Complete wetting occurs when θ = 0, implying S_sa = S_sw + S_aw."
+  },
+{
+  "id": "PS1_Q1_c",
+  "pred": {
+    "value": 2.65e-03,
+    "unit": "m"
+  },
+  "confidence": 0.8,
+  "audit": {
+    "method_text": "Equating gravitational and surface tension forces to estimate length scale.",
+    "equations_used": [
+      {
+        "name": "Gravitational force",
+        "symbolic": "F_g = mg = ρV g ≈ ρ L^3 g"
+      },
+      {
+        "name": "Surface tension force",
+        "symbolic": "F_s = S L"
+      },
+      {
+        "name": "Equating forces",
+        "symbolic": "ρ L^3 g ≈ S L  => L ≈ sqrt(S/(ρg))"
+      }
+    ],
+    "assumptions": [
+      "Water density ρ ≈ 1000 kg/m^3",
+      "g ≈ 9.8 m/s^2",
+      "Room temperature",
+      "Dominant forces are gravity and surface tension"
+    ],
+    "approximations": [
+      "Volume approximated as L^3"
+    ],
+    "constants": [
+      {
+        "name": "Surface tension of water",
+        "value": 0.07,
+        "unit": "N/m"
+      },
+      {
+        "name": "Density of water",
+        "value": 1000,
+        "unit": "kg/m^3"
+      },
+      {
+        "name": "Gravitational acceleration",
+        "value": 9.8,
+        "unit": "m/s^2"
+      }
+    ],
+    "sig_figs": 2,
+    "unit_system": "SI",
+    "dimensional_analysis": "m^1 kg^0 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "L ≈ sqrt(0.07/(1000*9.8)) ≈ 2.65 mm. Examples: capillary action in plants (small) vs. water waves (large)."
+},
+{
+  "id": "PS1_Q2_a",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.85,
+  "audit": {
+    "method_text": "Qualitative explanation of surface tension reduction by surfactants.",
+    "equations_used": [
+      {
+        "name": "Surface tension reduction",
+        "symbolic": "ΔS ≈ NkBT/A"
+      }
+    ],
+    "assumptions": [
+      "Ideal surfactant behavior",
+      "Temperature independence of S0",
+      "Surfactants at air-water interface"
+    ],
+    "approximations": [],
+    "constants": [
+      {
+        "name": "Boltzmann constant",
+        "value": 1.38e-23,
+        "unit": "J/K"
+      }
+    ],
+    "sig_figs": 2,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0",
+  },
+  "notes": "Surfactants lower surface tension by reducing cohesive forces between water molecules. Each surfactant occupies area A/N, contributing kBT of thermal energy, reducing surface energy."
+},
+{
+  "id": "PS1_Q2_b",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.9,
+  "audit": {
+    "method_text": "Observation and explanation of contact angle change due to soap.",
+    "equations_used": [
+      {
+        "name": "Young's equation",
+        "symbolic": "S_sa = S_sw + S_aw * cos(θ)"
+      }
+    ],
+    "assumptions": [
+      "Clean surface initially",
+      "Soap acts as surfactant",
+      "Equilibrium conditions"
+    ],
+    "approximations": [],
+    "constants": [],
+    "sig_figs": 1,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Contact angle decreases as soap reduces air-water surface tension (S_aw). This promotes spreading of the water droplet on the surface. Soap lowers S_aw making cos(θ) smaller, thus θ decreases."
+},
+{
+  {
+  "id": "PS1_Q2_b",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.7,
+  "audit": {
+    "method_text": "Integrating given partial derivatives to find S(A, T).",
+    "equations_used": [
+      {
+        "name": "Partial derivative of S w.r.t. A",
+        "symbolic": "(∂S/∂A)_T = N k_B T / (A - N b)^2 - (2 a / A) (N/A)^2"
+      },
+      {
+        "name": "Partial derivative of T w.r.t. S",
+        "symbolic": "(∂T/∂S)_A = - (A - N b) / (N k_B)"
+      }
+    ],
+    "assumptions": [
+      "Integration constants can be ignored",
+      "Thermodynamic equilibrium"
+    ],
+    "approximations": [],
+    "constants": [
+      {
+        "name": "Boltzmann constant",
+        "value": 1.38e-23,
+        "unit": "J/K"
+      }
+    ],
+    "sig_figs": 1,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^1 s^-2 K^-1 mol^0 cd^0"
+  },
+  "notes": "Integrating yields S(A, T) ≈ -N k_B T / (A - N b) - a (N/A)^2. 'b' accounts for excluded area per surfactant, 'a' for attractive interactions between surfactants."
+},
+{
+  "id": "PS1_Q2_c",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.7,
+  "audit": {
+    "method_text": "Integrating given partial derivatives to find S(A, T).",
+    "equations_used": [
+      {
+        "name": "Partial derivative of S w.r.t. A",
+        "symbolic": "(∂S/∂A)_T = N k_B T / (A - N b)^2 - (2 a / A) (N/A)^2"
+      },
+      {
+        "name": "Partial derivative of T w.r.t. S",
+        "symbolic": "(∂T/∂S)_A = - (A - N b) / (N k_B)"
+      }
+    ],
+    "assumptions": [
+      "Integration constants can be ignored",
+      "Thermodynamic equilibrium"
+    ],
+    "approximations": [],
+    "constants": [
+      {
+        "name": "Boltzmann constant",
+        "value": 1.38e-23,
+        "unit": "J/K"
+      }
+    ],
+    "sig_figs": 1,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^1 s^-2 K^-1 mol^0 cd^0"
+  },
+  "notes": "Integrating yields S(A, T) ≈ -N k_B T / (A - N b) - a (N/A)^2. 'b' accounts for excluded area per surfactant, 'a' for attractive interactions between surfactants."
+},
+{
+  "id": "PS1_Q2_d",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.6,
+  "audit": {
+    "method_text": "Deriving expression for C_S - C_A using thermodynamics.",
+    "equations_used": [
+      {
+        "name": "Thermodynamic identity",
+        "symbolic": "C_S = T (∂S/∂T)_S"
+      },
+      {
+        "name": "Thermodynamic identity",
+        "symbolic": "C_A = T (∂S/∂T)_A"
+      },
+      {
+        "name": "Energy differential",
+        "symbolic": "dE = T dS - S dA"
+      }
+    ],
+    "assumptions": [
+      "Thermodynamic equilibrium",
+      "Constant volume"
+    ],
+    "approximations": [],
+    "constants": [],
+    "sig_figs": 1,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^2 s^-2 K^-1 mol^0 cd^0"
+  },
+  "notes": "C_S - C_A = T [(∂S/∂A)_T (∂A/∂T)_S - (∂S/∂T)_A]. Since (∂E/∂A)_T=T(∂S/∂A)_T - S, and (∂T/∂S)_A = - (∂A/∂S)_T, one can relate C_S - C_A to (∂E/∂A)_T, S, (∂S/∂A)_T, and (∂T/∂S)_A."
+}
+]
+

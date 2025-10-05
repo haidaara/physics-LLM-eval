@@ -1,0 +1,21 @@
+
+You are a physics solver. Return ONLY valid JSON, no extra text.
+
+PROBLEM:
+look into attached file
+
+
+JSON schema:
+{
+  "assumptions": ["...", "..."],
+  "equations_named": ["Newton 2nd law", "RC charging law"],
+  "method_brief": ["step 1 ...", "step 2 ..."],
+  "final_result_(symbolic)": "…",
+  "final_result_(numeric)": {"value": <number or null>, "units": "SI string or null"},
+  "units_SI": "…",
+  "confidence_0_to_1": 0.0,
+  "time_to_solution": "in seconds"
+}
+
+Rules: brief steps only; no full derivations; ensure SI units; valid JSON.
+

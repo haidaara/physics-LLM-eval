@@ -1,0 +1,15 @@
+Task: Solve and return ONLY the JSON object defined in the system message.
+
+{
+    "id": "PS1_Q1_a",
+    "problem_no": 1,
+    "part": "a",
+    "stem": "1. Classical Harmonic Oscillators: Consider N harmonic oscillators with coordinates and\nmomenta {qi, pi}, and subject to a 
+    Hamiltonian\n\nH({qi, pi}) =\nN\n∑\ni=1\n[\np2\ni\n2m\n+\nmω2q2\ni\n2\n].\n",
+    "question_text": "(a) Calculate the entropy S, as a function of the total energy E.\n\n(Hint: By appropriate change of scale, 
+    the surface of constant energy can be deformed\ninto a sphere. You may then ignore the difference between the surface area and volume\nfor N ≫ 1. 
+    A more elegant method is to implement this deformation through a canonical\ntransformation.)"
+}
+
+
+Return exactly one JSON object and nothing else.

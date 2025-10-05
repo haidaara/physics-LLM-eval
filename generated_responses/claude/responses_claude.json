@@ -1,0 +1,222 @@
+[
+    {
+    "id": "PS1_Q1_a",
+    "pred": {
+        "value": null,
+        "unit": null
+    },
+    "confidence": 0.95,
+    "audit": {
+        "method_text": "Force balance on spherical surface",
+        "equations_used": [
+            {
+                "name": "Surface tension work",
+                "symbolic": "dW = S dA"
+            },
+            {
+                "name": "Pressure force balance",
+                "symbolic": "ΔP × πR² = S × 2πR"
+            },
+            {
+                "name": "Young-Laplace equation",
+                "symbolic": "ΔP = 2S/R"
+            }
+        ],
+        "assumptions": [
+            "spherical geometry",
+            "uniform surface tension",
+            "static equilibrium"
+        ],
+        "approximations": [
+            "infinitesimal radius change",
+            "constant temperature"
+        ],
+        "constants": [],
+        "sig_figs": 3,
+        "unit_system": "SI",
+        "dimensional_analysis": "kg^0 m^0 s^-2 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Derivation shows pressure difference ΔP = 2S/R for sphere. Soap bubble has two surfaces, so ΔP = 4S/R."
+},
+{
+    "id": "PS1_Q1_b",
+    "pred": {
+        "value": null,
+        "unit": "radians"
+    },
+    "confidence": 0.85,
+    "audit": {
+        "method_text": "Force balance at three-phase contact line",
+        "equations_used": [
+            {
+                "name": "Young equation",
+                "symbolic": "Ssa = Ssw + Saw*cos(θ)"
+            },
+            {
+                "name": "Complete wetting condition",
+                "symbolic": "Ssa ≥ Ssw + Saw"
+            }
+        ],
+        "assumptions": [
+            "equilibrium",
+            "smooth surface",
+            "uniform tensions"
+        ],
+        "approximations": [
+            "negligible line tension",
+            "ideal interfaces"
+        ],
+        "constants": [],
+        "sig_figs": 3,
+        "unit_system": "SI",
+        "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Contact angle from Young equation; complete wetting when Ssa ≥ Ssw + Saw"
+},
+{
+    "id": "PS1_Q1_c",
+    "pred": {
+        "value": 2.7e-3,
+        "unit": "m"
+    },
+    "confidence": 0.9,
+    "audit": {
+        "method_text": "Capillary length from surface tension and gravity balance",
+        "equations_used": [
+            {
+                "name": "Capillary length",
+                "symbolic": "l_c = sqrt(S/(ρ*g))"
+            }
+        ],
+        "assumptions": [
+            "water density constant",
+            "gravitational acceleration constant",
+            "room temperature"
+        ],
+        "approximations": [
+            "neglect other forces",
+            "spherical geometry"
+        ],
+        "constants": [
+            {
+                "name": "surface tension",
+                "value": 0.07,
+                "unit": "N/m"
+            },
+            {
+                "name": "water density",
+                "value": 1000,
+                "unit": "kg/m³"
+            },
+            {
+                "name": "gravitational acceleration",
+                "value": 9.81,
+                "unit": "m/s²"
+            }
+        ],
+        "sig_figs": 2,
+        "unit_system": "SI",
+        "dimensional_analysis": "kg^0 m^1 s^0 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Capillary length separates gravity-dominated from surface tension-dominated regimes.
+     Important for droplets, meniscus formation."
+},
+{
+  "id": "PS1_Q2_a",
+  "pred": {"value": null, "unit": null},
+  "confidence": 0.85,
+  "audit": {
+    "method_text": "Thermodynamic analysis of surfactant entropy contribution",
+    "equations_used": [
+      {"name": "Surface tension reduction", "symbolic": "ΔS = NkBT/A"}
+    ],
+    "assumptions": ["Ideal gas behavior of surfactants", "Temperature independent S0", "Uniform distribution"],
+    "approximations": ["Dilute surfactant limit", "Non-interacting particles"],
+    "constants": [
+      {"name": "Boltzmann constant", "value": 1.381e-23, "unit": "J/K"}
+    ],
+    "sig_figs": 3,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^0 s^-2 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Surface tension reduces due to entropy of surfactant molecules at interface lowering free energy per unit area."
+},
+{
+  "id": "PS1_Q2_b",
+  "pred": {"value": null, "unit": null},
+  "confidence": 0.8,
+  "audit": {
+    "method_text": "Young's equation contact angle analysis",
+    "equations_used": [
+      {"name": "Young's equation", "symbolic": "γ_sv = γ_sl + γ_lv*cos(θ)"},
+      {"name": "Surface tension reduction", "symbolic": "γ = γ_0 - NkBT/A"}
+    ],
+    "assumptions": ["surfactant reduces surface tension", "equilibrium contact angle", "clean surface initially"],
+    "approximations": ["uniform surfactant distribution", "ideal gas behavior of surfactant"],
+    "constants": [],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Soap reduces air-water surface tension, decreasing contact angle and causing droplet to spread more on surface."
+},
+{
+  "id": "PS1_Q2_c",
+  "pred": {"value": null, "unit": null},
+  "confidence": 0.85,
+  "audit": {
+    "method_text": "Integration of partial derivatives with Maxwell relations",
+    "equations_used": [
+      {"name": "Surface tension partial", "symbolic": "(∂S/∂A)_T = NkBT/(A-Nb)² - (2a/A)(N/A)²"},
+      {"name": "Temperature partial", "symbolic": "(∂T/∂S)_A = -(A-Nb)/(NkB)"},
+      {"name": "Maxwell relation", "symbolic": "∂²S/∂A∂T = ∂²S/∂T∂A"}
+    ],
+    "assumptions": ["Thermodynamic equilibrium", "Valid partial derivatives", "Van der Waals-like corrections"],
+    "approximations": ["Ideal gas behavior for entropy", "Small correction terms"],
+    "constants": [
+      {"name": "Boltzmann constant", "value": 1.381e-23, "unit": "J/K"}
+    ],
+    "sig_figs": 3,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^0 s^-2 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Van der Waals equation analog: b accounts for finite molecular size, a for intermolecular attractions reducing surface tension."
+},
+{
+    "id": "PS1_Q2_d",
+    "pred": {
+        "value": null,
+        "unit": null
+    },
+    "confidence": 0.85,
+    "audit": {
+        "method_text": "Thermodynamic relation for heat capacities",
+        "equations_used": [
+            {
+                "name": "Heat capacity definition",
+                "symbolic": "C = (∂E/∂T)"
+            },
+            {
+                "name": "Maxwell relation",
+                "symbolic": "(∂S/∂A)_T = -(∂T/∂S)_A"
+            },
+            {
+                "name": "Chain rule",
+                "symbolic": "(∂²E/∂T∂A) = (∂²E/∂A∂T)"
+            }
+        ],
+        "assumptions": [
+            "thermodynamic equilibrium",
+            "reversible processes"
+        ],
+        "approximations": [],
+        "constants": [],
+        "sig_figs": 0,
+        "unit_system": "SI",
+        "dimensional_analysis": "kg^1 m^2 s^-2 K^-1"
+    },
+    "notes": "Expression involves mixed second derivatives of internal energy with thermodynamic relations for surface systems."
+}
+
+
+]

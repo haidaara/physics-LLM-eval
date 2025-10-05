@@ -1,0 +1,131 @@
+{
+    "id": "PS1_Q1_a",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "(P − Po)",
+            "2S/R",
+            "Pinterior − Po",
+            "4S/R"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "Laplace pressure for drop and soap bubble"
+        ],
+        "assumption_hints": [
+            "spherical interface",
+            "equilibrium of surface and pressure work"
+        ]
+    }
+}
+{
+    "id": "PS1_Q1_b",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "cos θ =",
+            "(Sas − Sws)/Saw",
+            "θ = 0",
+            "Saw ≤ Sas − Sws"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "Young’s equation in S-notation",
+            "complete wetting at θ=0"
+        ]
+    }
+}
+{
+    "id": "PS1_Q1_c",
+    "gold": {
+        "type": "numeric",
+        "value": 0.0015,
+        "unit": "m",
+        "tol_abs": 0.001,
+        "tol_rel": 0.5
+    },
+    "expected": {
+        "equation_hints": [
+            "Balance surface energy ~ gravitational energy: S·4πR^2 ≈ (4π/3)ρg R^4"
+        ],
+        "dimensional_signature": "kg^0 m^1 s^0 A^0 K^0 mol^0 cd^0"
+    }
+}
+{
+    "id": "PS1_Q2_a",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "S = So −",
+            "NkBT/A"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "2D gas on surface; surface free-energy reduction"
+        ],
+        "assumption_hints": [
+            "low coverage, ideal 2D gas"
+        ]
+    }
+}
+{
+    "id": "PS1_Q2_b",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "Saw decreases",
+            "cos θ increases",
+            "θ decreases"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "Young’s equation cos θ = (Sas − Sws)/Saw"
+        ]
+    }
+}
+{
+    "id": "PS1_Q2_c",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "S(A, T ) = So −",
+            "NkBT/(A − Nb)",
+            "a",
+            "(N/A)^2"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "Integrated from given partials; So independent of A,T",
+            "b: excluded area; a: binary interaction (attraction if a>0)"
+        ]
+    }
+}
+{
+    "id": "PS1_Q2_d",
+    "gold": {
+        "type": "text",
+        "must_include": [
+            "CS − CA",
+            "(∂E/∂A)",
+            "− S",
+            "∂T/∂S|A",
+            "∂S/∂A|T"
+        ],
+        "banned": []
+    },
+    "expected": {
+        "equation_hints": [
+            "CS − CA = ((∂E/∂A)_T − S)·(∂A/∂T)|S and chain rule product = −1"
+        ]
+    }
+}

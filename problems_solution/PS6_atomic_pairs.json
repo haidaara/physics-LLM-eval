@@ -1,0 +1,56 @@
+{
+    "stem": "1. Classical Harmonic Oscillators: Consider N harmonic oscillators with coordinates and\nmomenta {qi, pi}, and subject to a Hamiltonian\n\nH({qi, pi}) =\nN\n∑\ni=1\n[\np2\ni\n2m\n+\nmω2q2\ni\n2\n].\n",
+    "question_text": "(a) Calculate the entropy S, as a function of the total energy E.\n\n(Hint: By appropriate change of scale, the surface of constant energy can be deformed\ninto a sphere. You may then ignore the difference between the surface area and volume\nfor N ≫ 1. A more elegant method is to implement this deformation through a canonical\ntransformation.)"
+}
+{
+    "stem": "1. Classical Harmonic Oscillators: Consider N harmonic oscillators with coordinates and\nmomenta {qi, pi}, and subject to a Hamiltonian\n\nH({qi, pi}) =\nN\n∑\ni=1\n[\np2\ni\n2m\n+\nmω2q2\ni\n2\n].\n",
+    "question_text": "(b) Calculate the energy E, and heat capacity C, as functions of temperature T , and N ."
+}
+{
+    "stem": "1. Classical Harmonic Oscillators: Consider N harmonic oscillators with coordinates and\nmomenta {qi, pi}, and subject to a Hamiltonian\n\nH({qi, pi}) =\nN\n∑\ni=1\n[\np2\ni\n2m\n+\nmω2q2\ni\n2\n].\n",
+    "question_text": "(c) Find the joint probability density P (p, q) for a single oscillator. Hence calculate the\nmean kinetic energy, and mean potential energy for each oscillator."
+}
+{
+    "stem": "2. Quantum Harmonic Oscillators: Consider N independent quantum oscillators subject\nto a Hamiltonian\n\nH ({ni}) =\nN\n∑\ni=1\nħω\n(\nni +\n1\n2\n)\n,\nwhere ni = 0, 1, 2, · · ·, is the quantum occupation number for the ith oscillator.\n",
+    "question_text": "(a) Calculate the entropy S, as a function of the total energy E.\n\n(Hint: Ω(E) can be regarded as the number of ways of rearranging M =\n∑\ni\nni balls, and\nN − 1 partitions along a line.)"
+}
+{
+    "stem": "2. Quantum Harmonic Oscillators: Consider N independent quantum oscillators subject\nto a Hamiltonian\n\nH ({ni}) =\nN\n∑\ni=1\nħω\n(\nni +\n1\n2\n)\n,\nwhere ni = 0, 1, 2, · · ·, is the quantum occupation number for the ith oscillator.\n",
+    "question_text": "(b) Calculate the energy E, and heat capacity C, as functions of temperature T , and N ."
+}
+{
+    "stem": "2. Quantum Harmonic Oscillators: Consider N independent quantum oscillators subject\nto a Hamiltonian\n\nH ({ni}) =\nN\n∑\ni=1\nħω\n(\nni +\n1\n2\n)\n,\nwhere ni = 0, 1, 2, · · ·, is the quantum occupation number for the ith oscillator.\n",
+    "question_text": "(c) Find the probability p(n) that a particular oscillator is in its nth quantum level."
+}
+{
+    "stem": "2. Quantum Harmonic Oscillators: Consider N independent quantum oscillators subject\nto a Hamiltonian\n\nH ({ni}) =\nN\n∑\ni=1\nħω\n(\nni +\n1\n2\n)\n,\nwhere ni = 0, 1, 2, · · ·, is the quantum occupation number for the ith oscillator.\n",
+    "question_text": "(d) Comment on the difference between heat capacities for classical and quantum oscilla-\ntors."
+}
+{
+    "stem": "3. Hard Sphere Gas: Consider a gas of N hard spheres in a box. A single sphere occupies\nvolume ω, while its center of mass can explore a volume V (if the box is otherwise empty).\n\nThere are no other interactions between the spheres, except for the constraints of hard-core\nexclusion.\n",
+    "question_text": "(a) Calculate the entropy S, as a function of the total energy E.\n\n(Hint:\n(\nV − aω\n)(\nV − (N − a)ω\n)\n≈\n(\nV − Nω/2\n)2\n.)"
+}
+{
+    "stem": "3. Hard Sphere Gas: Consider a gas of N hard spheres in a box. A single sphere occupies\nvolume ω, while its center of mass can explore a volume V (if the box is otherwise empty).\n\nThere are no other interactions between the spheres, except for the constraints of hard-core\nexclusion.\n",
+    "question_text": "(b) Calculate the equation of state of this gas."
+}
+{
+    "stem": "3. Hard Sphere Gas: Consider a gas of N hard spheres in a box. A single sphere occupies\nvolume ω, while its center of mass can explore a volume V (if the box is otherwise empty).\n\nThere are no other interactions between the spheres, except for the constraints of hard-core\nexclusion.\n",
+    "question_text": "(c) Show that the isothermal compressibility, κT = −V −1 ∂V/∂P |T , is always positive."
+}
+{
+    "stem": "4. (Optional) Interacting Rod-Molecules: A collection of N asymmetric molecules in two\ndimensions may be modeled as a gas of rods, each of length 2l and lying in a plane. A\nrod can move by translation of its center of mass and rotation about latter, as long as it\ndoes not encounter another rod. Without treating the hard-core interaction exactly, we\ncan incorporate it approximately by assuming that the rotational motion of each rod is\nrestricted (by the other rods) to an angle θ, which in turn introduces an excluded volume\nΩ (θ) (associated with each rod). The value of θ is then calculated self consistently by\nmaximizing the entropy at a given density n = N/V , where V is the total accessible area.\n\nθ\n\n2l\n\nexcluded\nvolume\n",
+    "question_text": "(a) Write down the entropy of such a collection of rods in terms of N , n, Ω, and A (θ),\nthe entropy associated to the rotational freedom of a single rod. (You may ignore the\nmomentum contributions throughout, and consider the large N limit.)"
+}
+{
+    "stem": "4. (Optional) Interacting Rod-Molecules: A collection of N asymmetric molecules in two\ndimensions may be modeled as a gas of rods, each of length 2l and lying in a plane. A\nrod can move by translation of its center of mass and rotation about latter, as long as it\ndoes not encounter another rod. Without treating the hard-core interaction exactly, we\ncan incorporate it approximately by assuming that the rotational motion of each rod is\nrestricted (by the other rods) to an angle θ, which in turn introduces an excluded volume\nΩ (θ) (associated with each rod). The value of θ is then calculated self consistently by\nmaximizing the entropy at a given density n = N/V , where V is the total accessible area.\n\nθ\n\n2l\n\nexcluded\nvolume\n",
+    "question_text": "(b) Extremizing the entropy as a function of θ, relate the density to Ω, A, and their\n derivatives Ω′, A′; express your result in the form n = f (Ω, A, Ω′, A′)."
+}
+{
+    "stem": "4. (Optional) Interacting Rod-Molecules: A collection of N asymmetric molecules in two\ndimensions may be modeled as a gas of rods, each of length 2l and lying in a plane. A\nrod can move by translation of its center of mass and rotation about latter, as long as it\ndoes not encounter another rod. Without treating the hard-core interaction exactly, we\ncan incorporate it approximately by assuming that the rotational motion of each rod is\nrestricted (by the other rods) to an angle θ, which in turn introduces an excluded volume\nΩ (θ) (associated with each rod). The value of θ is then calculated self consistently by\nmaximizing the entropy at a given density n = N/V , where V is the total accessible area.\n\nθ\n\n2l\n\nexcluded\nvolume\n",
+    "question_text": "(c) Express the excluded volume Ω in terms of θ and sketch f as a function of θ ∈ [0, π],\nassuming A ∝ θ."
+}
+{
+    "stem": "4. (Optional) Interacting Rod-Molecules: A collection of N asymmetric molecules in two\ndimensions may be modeled as a gas of rods, each of length 2l and lying in a plane. A\nrod can move by translation of its center of mass and rotation about latter, as long as it\ndoes not encounter another rod. Without treating the hard-core interaction exactly, we\ncan incorporate it approximately by assuming that the rotational motion of each rod is\nrestricted (by the other rods) to an angle θ, which in turn introduces an excluded volume\nΩ (θ) (associated with each rod). The value of θ is then calculated self consistently by\nmaximizing the entropy at a given density n = N/V , where V is the total accessible area.\n\nθ\n\n2l\n\nexcluded\nvolume\n",
+    "question_text": "(d) Describe the equilibrium state at high densities. Can you identify a phase transition\nas the density is decreased? Draw the corresponding critical density nc on your sketch.\nWhat is the critical angle θc at the transition? You don’t need to calculate θc explicitely,\nbut give an (implicit) relation defining it. What value does θ adopt at n < nc?"
+}

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "PS1_Q1_a",
+    "pred": {
+      "value": null,
+      "unit": null
+    },
+    "confidence": 0.92,
+    "audit": {
+      "method_text": "Young-Laplace via work/area change on sphere",
+      "equations_used": [
+        {
+          "name": "Surface work",
+          "symbolic": "dW = S dA"
+        },
+        {
+          "name": "Laplace pressure (drop)",
+          "symbolic": "ΔP = 2S/R"
+        },
+        {
+          "name": "Laplace pressure (soap bubble)",
+          "symbolic": "ΔP = 4S/R"
+        },
+        {
+          "name": "Pressure relation",
+          "symbolic": "P_in = P_out + ΔP"
+        }
+      ],
+      "assumptions": [
+        "thin spherical interface",
+        "uniform S",
+        "quasi-static",
+        "neglect gravity",
+        "soap film has two surfaces"
+      ],
+      "approximations": [
+        "neglect film thickness",
+        "small deformation"
+      ],
+      "constants": [],
+      "sig_figs": 0,
+      "unit_system": "SI",
+      "dimensional_analysis": "kg^1 m^-1 s^-2 A^0 K^0 mol^0 cd^0"
+    },
+    "notes": "Water drop: ΔP=2S/R. Soap bubble: ΔP=4S/R. P_in = P_out + ΔP."
+  },
+  {
+  "id": "PS1_Q1_b",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.95,
+  "audit": {
+    "method_text": "Young's equation via horizontal force balance",
+    "equations_used": [
+      {"name": "Young's equation", "symbolic": "Ssa = Ssw + Saw cosθ"},
+      {"name": "Contact angle", "symbolic": "cosθ = (Ssa - Ssw)/Saw"},
+      {"name": "Complete wetting", "symbolic": "Ssa ≥ Ssw + Saw ⇒ θ=0"}
+    ],
+    "assumptions": [
+      "equilibrium",
+      "isotropic tensions",
+      "smooth rigid solid",
+      "quasi-static",
+      "ignore gravity"
+    ],
+    "approximations": [
+      "no line tension",
+      "no contact-angle hysteresis",
+      "no surface roughness"
+    ],
+    "constants": [],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Contact angle: cosθ=(Ssa−Ssw)/Saw. Complete wetting when Ssa≥Ssw+Saw (θ=0)."
+},
+{
+  "id": "PS1_Q1_c",
+  "pred": {
+    "value": 0.0027,
+    "unit": "m"
+  },
+  "confidence": 0.94,
+  "audit": {
+    "method_text": "Balance hydrostatic and capillary forces (capillary length)",
+    "equations_used": [
+      {"name": "Capillary length", "symbolic": "l_c = sqrt(S/(ρ g))"},
+      {"name": "Crossover wavelength", "symbolic": "λ_c ≈ 2π l_c"}
+    ],
+    "assumptions": [
+      "room temperature water",
+      "ρ≈1000 kg/m^3 constant",
+      "g uniform",
+      "clean interfaces",
+      "equilibrium"
+    ],
+    "approximations": [
+      "order-of-magnitude",
+      "neglect viscosity",
+      "ignore temperature dependence",
+      "no contamination"
+    ],
+    "constants": [
+      {"name": "surface tension S", "value": 0.07, "unit": "N m^-1"},
+      {"name": "water density ρ", "value": 1000, "unit": "kg m^-3"},
+      {"name": "gravity g", "value": 9.81, "unit": "m s^-2"}
+    ],
+    "sig_figs": 2,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^1 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "
+   Capillary length l_c≈2.7 mm. Below this, surface tension dominates; above, gravity.
+   Examples: small droplets spherical, meniscus/capillary rise in narrow tubes; puddles flatten and 
+   gravity waves dominate for wavelengths ≳1–2 cm."
+},
+{
+  "id": "PS1_Q2_a",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.93,
+  "audit": {
+    "method_text": "Gibbs adsorption; 2D ideal-gas entropy on interface",
+    "equations_used": [
+      {"name": "Surface tension from free energy", "symbolic": "S = (∂F/∂A)_{T,N}"},
+      {"name": "2D ideal-gas free energy", "symbolic": "F_surf ≈ -N k_B T ln(A/(Λ^2 N))"},
+      {"name": "Tension reduction", "symbolic": "ΔS ≈ -N k_B T / A"},
+      {"name": "Result", "symbolic": "S ≈ S0 - N k_B T / A"}
+    ],
+    "assumptions": [
+      "dilute monolayer",
+      "noninteracting surfactants",
+      "insoluble at interface",
+      "constant T,N",
+      "flat interface",
+      "equilibrium"
+    ],
+    "approximations": [
+      "ideal gas",
+      "neglect excluded area",
+      "ignore curvature",
+      "ignore solvent interactions"
+    ],
+    "constants": [
+      {"name": "Boltzmann constant k_B", "value": 1.380649e-23, "unit": "J K^-1"}
+    ],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^0 s^-2 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Surfactants behave as a 2D ideal gas; increased interfacial entropy lowers F. With S=∂F/∂A, the entropic term reduces tension by Nk_B T/A."
+},
+{
+  "id": "PS1_Q2_b",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.94,
+  "audit": {
+    "method_text": "Young's equation with surfactant; Marangoni-driven spreading",
+    "equations_used": [
+      {"name": "Young's equation", "symbolic": "Ssa = Ssw + Saw cosθ"},
+      {"name": "Contact angle", "symbolic": "cosθ = (Ssa - Ssw)/Saw"},
+      {"name": "Marangoni stress", "symbolic": "τ = ∇_s S"}
+    ],
+    "assumptions": [
+      "equilibrium near contact line",
+      "isotropic tensions",
+      "clean smooth solid",
+      "dilute surfactant",
+      "quasi-static",
+      "neglect gravity"
+    ],
+    "approximations": [
+      "Ssa,Ssw weakly changed by surfactant",
+      "ignore adsorption kinetics",
+      "no line tension",
+      "flat interface locally"
+    ],
+    "constants": [],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "Soap lowers Saw, increasing cosθ; θ decreases and droplet spreads. Surface-tension gradients drive Marangoni flow, accelerating spreading and promoting wetting; may approach complete wetting."
+},
+{
+  "id": "PS1_Q2_c",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.93,
+  "audit": {
+    "method_text": "Integrate partials; apply boundary S(N=0)=S0",
+    "equations_used": [
+      {"name": "Given derivative", "symbolic": "(∂S/∂A)_T = Nk_BT/(A−Nb)^2 − 2aN^2/A^3"},
+      {"name": "From reciprocity", "symbolic": "(∂S/∂T)_A = −Nk_B/(A−Nb)"},
+      {"name": "Integrate in T", "symbolic": "S = −Nk_BT/(A−Nb) + g(A)"},
+      {"name": "Find g(A)", "symbolic": "g'(A) = −2aN^2/A^3 ⇒ g = aN^2/A^2 + C"},
+      {"name": "Boundary condition", "symbolic": "S|_{N=0} = S0 ⇒ C=S0"},
+      {"name": "Result", "symbolic": "S(A,T) = S0 − Nk_BT/(A−Nb) + aN^2/A^2"}
+    ],
+    "assumptions": [
+      "insoluble monolayer",
+      "equilibrium",
+      "uniform T",
+      "N fixed",
+      "mean-field interactions"
+    ],
+    "approximations": [
+      "2D van der Waals model",
+      "ignore curvature",
+      "neglect higher virials"
+    ],
+    "constants": [
+      {"name": "Boltzmann constant k_B", "value": 1.380649e-23, "unit": "J K^-1"}
+    ],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^-1 s^-2 A^0 K^0 mol^0 cd^0"
+  },
+  "notes": "S(A,T)=S0−NkBT/(A−Nb)+aN^2/A^2. Here b represents excluded molecular area (reduces available area, strengthening entropic reduction), while a models net attractions between surfactants (lowers 2D pressure, thus lessens tension reduction)."
+},
+{
+  "id": "PS1_Q2_d",
+  "pred": {
+    "value": null,
+    "unit": null
+  },
+  "confidence": 0.9,
+  "audit": {
+    "method_text": "Thermodynamic identities with constant-tension constraint",
+    "equations_used": [
+      {
+        "name": "First law (surface)",
+        "symbolic": "dE = T dS_entropy + S dA"
+      },
+      {
+        "name": "Heat capacities",
+        "symbolic": "C_A=T(∂S_entropy/∂T)_A, C_S=T(∂S_entropy/∂T)_S"
+      },
+      {
+        "name": "Constraint at S const.",
+        "symbolic": "(∂A/∂T)_S = - (∂S/∂T)_A/(∂S/∂A)_T"
+      },
+      {
+        "name": "Maxwell relation",
+        "symbolic": "(∂S_entropy/∂A)_T = - (∂S/∂T)_A"
+      },
+      {
+        "name": "Chain rule",
+        "symbolic": "C_S-C_A = T(∂S_entropy/∂A)_T(∂A/∂T)_S"
+      },
+      {
+        "name": "Identity",
+        "symbolic": "(∂S_entropy/∂A)_T = ((∂E/∂A)_T - S)/T"
+      },
+      {
+        "name": "Result",
+        "symbolic": "C_S - C_A = [S - (∂E/∂A)_T]/[(∂T/∂S)_A(∂S/∂A)_T]"
+      }
+    ],
+    "assumptions": [
+      "equilibrium",
+      "fixed N",
+      "homogeneous interface",
+      "smooth flat surface"
+    ],
+    "approximations": [
+      "ignore curvature",
+      "no line tension"
+    ],
+    "constants": [],
+    "sig_figs": 0,
+    "unit_system": "SI",
+    "dimensional_analysis": "kg^1 m^2 s^-2 A^0 K^-1 mol^0 cd^0"
+  },
+  "notes": "C_S−C_A = [S−(∂E/∂A)_T]/[(∂T/∂S)_A(∂S/∂A)_T], using Maxwell identity and constant-S constraint with (∂E/∂A)_T = S + T(∂S_entropy/∂A)_T."
+}
+
+
+]
