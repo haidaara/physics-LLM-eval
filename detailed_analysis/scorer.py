@@ -1,239 +1,205 @@
-#!/usr/bin/env python3
 """
-scorer.py  
+scorer.py
 
-Design goals:
-- Two task types:
-    * numeric: check value against gold with abs/rel tolerance + strict unit match
-    * text:    enforce must_include / banned across all string fields
+Automated scoring pipeline for LLM-generated advanced physics solutions.
+Evaluates responses based on:
+1. Semantic similarity (method_text field)
+2. Keyword/concept match (equations_used, assumptions, approximations, constants)
+3. Mathematical accuracy (pred.value, pred.unit)
 
-Assumptions:
-- Gold file is a JSON array (or JSONL fallback) of entries:
-    {
-      "id": "PS1_Q1_a",
-      "gold": {
-        "type": "numeric",
-        "value": 1.25,
-        "unit": "m",
-        "tol_abs": 0.05,      # optional (0 means disabled)
-        "tol_rel": 0.02       # optional (0 means disabled)
-      }
-    }
-  or
-    {
-      "id": "PS1_Q2_b",
-      "gold": {
-        "type": "text",
-        "must_include": ["Gauss's law"],
-        "banned": ["nonsense"]
-      }
-    }
+Outputs results to a Markdown report in the Summary_report/ folder as:
+    readme_{model}_{pset_name}.md
 
-Output:
-- CSV and JSON report, one row per question:
-  id, present, schema, passed, type, reason, detail_json
+Dependencies:
+- sentence-transformers
+- sympy
+- numpy
+
+Install via:
+pip install sentence-transformers sympy numpy
 """
 
-import argparse, json, math, os, sys, csv, re
-from typing import Any, Dict, List, Tuple, Optional
+import json
+from pathlib import Path
+from sentence_transformers import SentenceTransformer, util
+import numpy as np
+import sympy
 
+# Initialize the SentenceTransformer model once globally for efficiency
+semantic_model = SentenceTransformer('all-MiniLM-L6-v2')
 
-from pathlib import Path as _P
+def load_json(path):
+    """
+    Loads a JSON file from the given path and returns the parsed object.
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
 
+def semantic_similarity(text1, text2):
+    """
+    Computes cosine similarity between two texts using a SentenceTransformer.
+    Returns a float in [0,1].
+    """
+    if not text1 or not text2:
+        return 0.0
+    emb1 = semantic_model.encode(text1, convert_to_tensor=True)
+    emb2 = semantic_model.encode(text2, convert_to_tensor=True)
+    score = float(util.pytorch_cos_sim(emb1, emb2)[0][0])
+    # Normalize from [-1, 1] to [0, 1]
+    return (score + 1) / 2
 
-SCRIPT_DIR   = _P(__file__).resolve().parent
-DEFAULT_GOLD  = SCRIPT_DIR / "problems_solution" / "PS1_gold.json"
-DEFAULT_PREDS = SCRIPT_DIR / "problems_solution" / "preds"
-DEFAULT_OUT   = SCRIPT_DIR / "score_simple_out"
-# --------------------------------------------
+def keyword_match(generated_list, reference_list):
+    """
+    Computes overlap (precision) of concepts/keywords between generated and reference lists.
+    Returns a float in [0, 1].
+    """
+    generated_set = set(str(x).strip().lower() for x in generated_list if x)
+    reference_set = set(str(x).strip().lower() for x in reference_list if x)
+    if not reference_set:
+        return 1.0
+    return len(generated_set & reference_set) / len(reference_set)
 
-
-# ---------- basic I/O ----------
-
-def load_gold(path: str) -> Dict[str, Dict[str, Any]]:
-    p = Path(path)
-    if not p.is_file():
-        raise FileNotFoundError(f"Gold not found: {path}")
-    raw = p.read_text(encoding="utf-8").strip()
-    items: List[Dict[str, Any]] = []
+def math_accuracy(generated, reference, tol=1e-3):
+    """
+    Checks if pred.value and pred.unit fields are numerically and unit-wise correct.
+    If value is symbolic, tries exact match using sympy.
+    Returns 1 for correct, 0 otherwise.
+    """
+    g_pred = generated.get("pred", {})
+    r_pred = reference.get("pred", {})
+    g_val, g_unit = g_pred.get("value"), g_pred.get("unit")
+    r_val, r_unit = r_pred.get("value"), r_pred.get("unit")
+    # If value is None in either, return 0
+    if g_val is None or r_val is None:
+        return 0
     try:
-        data = json.loads(raw)
-        if isinstance(data, list):
-            items = data
-        elif isinstance(data, dict):
-            items = [data]
+        # Try numeric comparison (float)
+        g_val_float = float(g_val)
+        r_val_float = float(r_val)
+        val_correct = np.isclose(g_val_float, r_val_float, atol=tol, rtol=0)
     except Exception:
-        # JSONL fallback
+        # If not float, try symbolic comparison using sympy
         try:
-            items = [json.loads(line) for line in raw.splitlines() if line.strip()]
+            g_expr = sympy.sympify(str(g_val))
+            r_expr = sympy.sympify(str(r_val))
+            val_correct = sympy.simplify(g_expr - r_expr) == 0
         except Exception:
-            # Concatenated objects fallback:  }\n{  ->  },{  and wrap in []
-            s = re.sub(r'}\s*\n+\s*{', '},{', raw)
-            try:
-                items = json.loads('[' + s + ']')
-            except Exception:
-                raise ValueError('Gold file is not valid JSON array/JSONL/concatenated JSON objects.')
-    out = {}
-    for it in items:
-        if isinstance(it, dict) and "id" in it:
-            out[it["id"]] = it
-    return out
+            val_correct = False
+    unit_correct = (g_unit == r_unit)
+    return int(val_correct and unit_correct)
 
-def load_predictions(pred_dir: str) -> Dict[str, Dict[str, Any]]:
-    out = {}
-    for p in Path(pred_dir).glob("*.json"):
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-            if isinstance(data, list) and data:
-                data = data[0]
-            if isinstance(data, dict) and "id" in data:
-                out[data["id"]] = data
-        except Exception:
-            # ignore unreadable files
-            pass
-    return out
+def score_response(generated, reference):
+    """
+    Compute all component scores and an overall weighted score.
+    Returns a dictionary with detailed scoring.
+    """
+    # 1. Semantic similarity (method_text)
+    s_method = semantic_similarity(
+        generated.get("audit", {}).get("method_text", ""),
+        reference.get("audit", {}).get("method_text", "")
+    )
 
-# ---------- helpers ----------
+    # 2. Keyword/concept match for several audit fields
+    k_equations = keyword_match(
+        [e.get("name", "") for e in generated.get("audit", {}).get("equations_used", [])],
+        [e.get("name", "") for e in reference.get("audit", {}).get("equations_used", [])],
+    )
+    k_assumptions = keyword_match(
+        generated.get("audit", {}).get("assumptions", []),
+        reference.get("audit", {}).get("assumptions", []),
+    )
+    k_approximations = keyword_match(
+        generated.get("audit", {}).get("approximations", []),
+        reference.get("audit", {}).get("approximations", []),
+    )
+    k_constants = keyword_match(
+        [c.get("name", "") for c in generated.get("audit", {}).get("constants", [])],
+        [c.get("name", "") for c in reference.get("audit", {}).get("constants", [])],
+    )
+    # Average the keyword matches for a single score
+    keyword_total = np.mean([k_equations, k_assumptions, k_approximations, k_constants])
 
-def flatten_strings(x: Any) -> str:
-    acc: List[str] = []
-    def walk(v):
-        if isinstance(v, str):
-            acc.append(v)
-        elif isinstance(v, dict):
-            for vv in v.values(): walk(vv)
-        elif isinstance(v, list):
-            for vv in v: walk(vv)
-    walk(x)
-    return " ".join(acc)
+    # 3. Mathematical accuracy (pred.value and pred.unit)
+    math_score = math_accuracy(generated, reference)
 
-def extract_value_unit(obj: Dict[str, Any]) -> Tuple[Optional[float], Optional[str]]:
-    v = None
-    u = None
-    if isinstance(obj, dict):
-        if isinstance(obj.get("pred"), dict):
-            v = obj["pred"].get("value", None)
-            u = obj["pred"].get("unit", None)
-        if v is None and "value" in obj:
-            v = obj.get("value", None)
-        if u is None and "unit" in obj:
-            u = obj.get("unit", None)
-    try:
-        v = float(v) if v is not None else None
-    except Exception:
-        v = None
-    if u is not None and not isinstance(u, str):
-        u = None
-    return v, u
+    # Weighted sum for overall score (weights can be adjusted as needed)
+    total_score = 0.5 * s_method + 0.3 * keyword_total + 0.2 * math_score
 
-# ---------- scoring ----------
-
-def score_text(pred_obj: Any, spec: Dict[str, Any]) -> Tuple[bool, Dict[str, Any], str]:
-    """Return (passed, detail_dict, reason)."""
-    content = flatten_strings(pred_obj) if not isinstance(pred_obj, str) else pred_obj
-    must = spec.get("must_include", []) or []
-    banned = spec.get("banned", []) or []
-    missing = [m for m in must if m not in content]
-    present_b = [b for b in banned if b in content]
-    passed = (len(missing) == 0) and (len(present_b) == 0)
-    reason = "ok" if passed else ("missing_must" if missing else "banned_present")
-    detail = {"missing_must": missing, "present_banned": present_b, "content_len": len(content)}
-    return passed, detail, reason
-
-def score_numeric(pred_obj: Dict[str, Any], spec: Dict[str, Any]) -> Tuple[bool, Dict[str, Any], str, bool]:
-    """Return (passed, detail_dict, reason, schema_ok)."""
-    v_pred, u_pred = extract_value_unit(pred_obj)
-    v_gold = float(spec.get("value"))
-    u_gold = spec.get("unit", None)
-    tol_abs = float(spec.get("tol_abs", 0.0))
-    tol_rel = float(spec.get("tol_rel", 0.0))
-
-    # minimal schema check
-    schema_ok = (v_pred is not None)
-    if not schema_ok:
-        return False, {"error": "prediction missing numeric value"}, "bad_schema", False
-
-    unit_ok = ( (u_gold or "") == (u_pred or "") )  # strict, simple
-    err_abs = abs(v_pred - v_gold)
-    within_abs = (tol_abs > 0 and err_abs <= tol_abs)
-    if v_gold == 0.0:
-        err_rel = math.inf if v_pred != 0 else 0.0
-        within_rel = (tol_rel > 0 and err_rel <= tol_rel)
-    else:
-        err_rel = err_abs / abs(v_gold)
-        within_rel = (tol_rel > 0 and err_rel <= tol_rel)
-
-    passed = unit_ok and (within_abs or within_rel)
-    reason = "ok" if passed else ("unit_mismatch" if not unit_ok else "out_of_tolerance")
-    detail = {
-        "v_pred": v_pred, "u_pred": u_pred,
-        "v_gold": v_gold, "u_gold": u_gold,
-        "err_abs": err_abs, "err_rel": (None if err_rel == math.inf else err_rel),
-        "within_abs": within_abs, "within_rel": within_rel
+    # Package scores for reporting
+    scores = {
+        "semantic_similarity": round(s_method, 3),
+        "keyword_match": round(keyword_total, 3),
+        "math_accuracy": int(math_score),
+        "total_score": round(total_score, 3)
     }
-    return passed, detail, reason, True
+    return scores
 
-# ---------- main ----------
+def write_markdown_report(report_path, model, pset_name, generated, reference, scores):
+    """
+    Writes a detailed Markdown report of the scoring process to the given file path.
+    The report contains metadata, scores, generated and reference solutions.
+    """
+    # Extract useful metadata for logging
+    problem_id = generated.get("id", "N/A")
+    problem_no = generated.get("problem_no", "N/A")
+    part = generated.get("part", "N/A")
+    question_text = generated.get("question_text", "")
+    pred_value = generated.get("pred", {}).get("value", "")
+    pred_unit = generated.get("pred", {}).get("unit", "")
+    conf = generated.get("confidence", "")
+    notes = generated.get("notes", "")
+    method_text = generated.get("audit", {}).get("method_text", "")
+
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write(f"# LLM Evaluation Report: {model} on {pset_name}\n\n")
+        f.write(f"**Problem ID:** {problem_id}\n\n")
+        f.write(f"**Problem Number:** {problem_no}, **Part:** {part}\n\n")
+        f.write(f"**Question:**\n```\n{question_text}\n```\n\n")
+        f.write("## Scores\n\n")
+        f.write(f"- **Semantic Similarity (method_text):** {scores['semantic_similarity']}\n")
+        f.write(f"- **Keyword/Concept Match:** {scores['keyword_match']}\n")
+        f.write(f"- **Math Accuracy:** {scores['math_accuracy']}\n")
+        f.write(f"- **Total Score (weighted):** {scores['total_score']}\n\n")
+        f.write("## Generated Solution\n\n")
+        f.write(f"- **Predicted Value:** {pred_value} {pred_unit}\n")
+        f.write(f"- **Confidence:** {conf}\n")
+        f.write(f"- **Notes:** {notes}\n")
+        f.write(f"- **Method:** {method_text}\n\n")
+        f.write("## Reference Solution\n\n")
+        f.write(f"```json\n{json.dumps(reference, indent=2)}\n```\n")
+        f.write("\n---\n*Generated by scorer.py*\n")
 
 def main():
-    ap = argparse.ArgumentParser(description="Simple scorer: numeric + text tasks.")
-    ap.add_argument("--gold",  default=str(DEFAULT_GOLD),  help="Path to gold JSON")
-    ap.add_argument("--preds", default=str(DEFAULT_PREDS), help="Directory with prediction JSONs")
-    ap.add_argument("--out",   default=str(DEFAULT_OUT),   help="Output folder")
+    """
+    Main entry point for the scoring script.
+    Parses command-line arguments, loads files, runs scoring, and writes the report.
+    """
+    import argparse
 
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(description="Score LLM-generated physics solutions and write a Markdown report.")
+    parser.add_argument("--generated", type=str, required=True, help="Path to generated response JSON file")
+    parser.add_argument("--reference", type=str, required=True, help="Path to reference solution JSON file")
+    parser.add_argument("--model", type=str, required=True, help="Name of the LLM model evaluated (e.g., gpt-4)")
+    parser.add_argument("--pset", type=str, required=True, help="Problem set name (e.g., PS1_Q1_a)")
 
-    gold = load_gold(args.gold)
-    preds = load_predictions(args.preds)
+    args = parser.parse_args()
 
-    rows: List[Dict[str, Any]] = []
-    for qid, entry in gold.items():
-        g = entry.get("gold", {})
-        gtype = g.get("type")
-        pred_obj = preds.get(qid)
-        present = pred_obj is not None
-        passed = False
-        reason = "no_prediction"
-        schema_ok = True
-        detail = {}
+    # Load the generated and reference response files
+    generated = load_json(args.generated)
+    reference = load_json(args.reference)
 
-        if not present:
-            rows.append({
-                "id": qid, "type": gtype, "present": False,
-                "schema_ok": False, "passed": False, "reason": reason,
-                "detail_json": json.dumps(detail, ensure_ascii=False)
-            })
-            continue
+    # Compute scores
+    scores = score_response(generated, reference)
 
-        if gtype == "text":
-            passed, detail, reason = score_text(pred_obj, g)
-        elif gtype == "numeric":
-            passed, detail, reason, schema_ok = score_numeric(pred_obj, g)
-        else:
-            reason = "unknown_gold_type"
+    # Prepare report path
+    report_dir = Path("Summary_report")
+    report_dir.mkdir(exist_ok=True)  # Create the directory if it doesn't exist
+    report_name = f"readme_{args.model}_{args.pset}.md"
+    report_path = report_dir / report_name
 
-        rows.append({
-            "id": qid, "type": gtype, "present": True,
-            "schema_ok": schema_ok, "passed": passed, "reason": reason,
-            "detail_json": json.dumps(detail, ensure_ascii=False)
-        })
-
-    # write outputs
-    out_dir = Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = out_dir / "score_report.csv"
-    json_path = out_dir / "score_report.json"
-
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["id","type","present","schema_ok","passed","reason","detail_json"])
-        w.writeheader()
-        for r in rows: w.writerow(r)
-
-    with json_path.open("w", encoding="utf-8") as f:
-        json.dump(rows, f, ensure_ascii=False, indent=2)
-
-    print("Wrote:", csv_path)
-    print("Wrote:", json_path)
+    # Write the Markdown report with all relevant information
+    write_markdown_report(report_path, args.model, args.pset, generated, reference, scores)
+    print(f"Report written to {report_path}")
 
 if __name__ == "__main__":
     main()

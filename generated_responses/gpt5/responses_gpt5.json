@@ -112,10 +112,7 @@
     "unit_system": "SI",
     "dimensional_analysis": "kg^0 m^1 s^0 A^0 K^0 mol^0 cd^0"
   },
-  "notes": "
-   Capillary length l_c≈2.7 mm. Below this, surface tension dominates; above, gravity.
-   Examples: small droplets spherical, meniscus/capillary rise in narrow tubes; puddles flatten and 
-   gravity waves dominate for wavelengths ≳1–2 cm."
+  "notes": "Capillary length l_c≈2.7 mm. Below this, surface tension dominates; above, gravity. Examples: small droplets spherical, meniscus/capillary rise in narrow tubes; puddles flatten and gravity waves dominate for wavelengths ≳1–2 cm."
 },
 {
   "id": "PS1_Q2_a",

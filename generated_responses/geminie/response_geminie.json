@@ -151,7 +151,7 @@
     ],
     "sig_figs": 2,
     "unit_system": "SI",
-    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0",
+    "dimensional_analysis": "kg^0 m^0 s^0 A^0 K^0 mol^0 cd^0"
   },
   "notes": "Surfactants lower surface tension by reducing cohesive forces between water molecules. Each surfactant occupies area A/N, contributing kBT of thermal energy, reducing surface energy."
 },
@@ -184,7 +184,7 @@
   "notes": "Contact angle decreases as soap reduces air-water surface tension (S_aw). This promotes spreading of the water droplet on the surface. Soap lowers S_aw making cos(θ) smaller, thus θ decreases."
 },
 {
-  {
+  
   "id": "PS1_Q2_b",
   "pred": {
     "value": null,
